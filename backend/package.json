@@ -7,7 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node dist/server.js",
-    "dev": "nodemon --watch 'src/**/*.ts' --exec ts-node src/server.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc"
   },
   "author": "",
@@ -28,6 +28,7 @@
     "nodemon": "^3.1.15",
     "prisma": "^7.10.1",
     "ts-node": "^10.9.2",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3"
   }
 }
