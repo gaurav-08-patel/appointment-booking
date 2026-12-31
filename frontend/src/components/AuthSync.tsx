@@ -23,7 +23,7 @@ export default function AuthSync() {
     (async () => {
       try {
         const token = await getToken();
-        await fetch("http://localhost:3500/auth/sync", {
+        await fetch("http://localhost:3500/api/auth/sync", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
