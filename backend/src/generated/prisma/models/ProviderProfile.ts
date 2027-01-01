@@ -40,7 +40,7 @@ export type ProviderProfileMinAggregateOutputType = {
   bio: string | null
   imageUrl: string | null
   headline: string | null
-  category: string | null
+  category: $Enums.ProviderCategory | null
   addressLine: string | null
   city: string | null
   state: string | null
@@ -59,7 +59,7 @@ export type ProviderProfileMaxAggregateOutputType = {
   bio: string | null
   imageUrl: string | null
   headline: string | null
-  category: string | null
+  category: $Enums.ProviderCategory | null
   addressLine: string | null
   city: string | null
   state: string | null
@@ -255,7 +255,7 @@ export type ProviderProfileGroupByOutputType = {
   bio: string | null
   imageUrl: string | null
   headline: string | null
-  category: string | null
+  category: $Enums.ProviderCategory | null
   addressLine: string | null
   city: string | null
   state: string | null
@@ -299,7 +299,7 @@ export type ProviderProfileWhereInput = {
   bio?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   headline?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
-  category?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  category?: Prisma.EnumProviderCategoryNullableFilter<"ProviderProfile"> | $Enums.ProviderCategory | null
   addressLine?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   city?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   state?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
@@ -354,7 +354,7 @@ export type ProviderProfileWhereUniqueInput = Prisma.AtLeast<{
   bio?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   headline?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
-  category?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  category?: Prisma.EnumProviderCategoryNullableFilter<"ProviderProfile"> | $Enums.ProviderCategory | null
   addressLine?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   city?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   state?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
@@ -409,7 +409,7 @@ export type ProviderProfileScalarWhereWithAggregatesInput = {
   bio?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
   headline?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
-  category?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  category?: Prisma.EnumProviderCategoryNullableWithAggregatesFilter<"ProviderProfile"> | $Enums.ProviderCategory | null
   addressLine?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
   state?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
@@ -429,7 +429,7 @@ export type ProviderProfileCreateInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -455,7 +455,7 @@ export type ProviderProfileUncheckedCreateInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -479,7 +479,7 @@ export type ProviderProfileUpdateInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -505,7 +505,7 @@ export type ProviderProfileUncheckedUpdateInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -530,7 +530,7 @@ export type ProviderProfileCreateManyInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -550,7 +550,7 @@ export type ProviderProfileUpdateManyMutationInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -571,7 +571,7 @@ export type ProviderProfileUncheckedUpdateManyInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -711,6 +711,10 @@ export type ProviderProfileCreatecredentialsInput = {
   set: string[]
 }
 
+export type NullableEnumProviderCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.ProviderCategory | null
+}
+
 export type ProviderProfileUpdatelanguagesInput = {
   set?: string[]
   push?: string | string[]
@@ -794,7 +798,7 @@ export type ProviderProfileCreateWithoutUserInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -818,7 +822,7 @@ export type ProviderProfileUncheckedCreateWithoutUserInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -858,7 +862,7 @@ export type ProviderProfileUpdateWithoutUserInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -882,7 +886,7 @@ export type ProviderProfileUncheckedUpdateWithoutUserInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -906,7 +910,7 @@ export type ProviderProfileCreateWithoutServicesInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -931,7 +935,7 @@ export type ProviderProfileUncheckedCreateWithoutServicesInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -970,7 +974,7 @@ export type ProviderProfileUpdateWithoutServicesInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -995,7 +999,7 @@ export type ProviderProfileUncheckedUpdateWithoutServicesInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1018,7 +1022,7 @@ export type ProviderProfileCreateWithoutAvailabilityRulesInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -1043,7 +1047,7 @@ export type ProviderProfileUncheckedCreateWithoutAvailabilityRulesInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -1082,7 +1086,7 @@ export type ProviderProfileUpdateWithoutAvailabilityRulesInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1107,7 +1111,7 @@ export type ProviderProfileUncheckedUpdateWithoutAvailabilityRulesInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1130,7 +1134,7 @@ export type ProviderProfileCreateWithoutBlockedDatesInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -1155,7 +1159,7 @@ export type ProviderProfileUncheckedCreateWithoutBlockedDatesInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -1194,7 +1198,7 @@ export type ProviderProfileUpdateWithoutBlockedDatesInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1219,7 +1223,7 @@ export type ProviderProfileUncheckedUpdateWithoutBlockedDatesInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1242,7 +1246,7 @@ export type ProviderProfileCreateWithoutBookingsInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -1267,7 +1271,7 @@ export type ProviderProfileUncheckedCreateWithoutBookingsInput = {
   bio?: string | null
   imageUrl?: string | null
   headline?: string | null
-  category?: string | null
+  category?: $Enums.ProviderCategory | null
   addressLine?: string | null
   city?: string | null
   state?: string | null
@@ -1306,7 +1310,7 @@ export type ProviderProfileUpdateWithoutBookingsInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1331,7 +1335,7 @@ export type ProviderProfileUncheckedUpdateWithoutBookingsInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableEnumProviderCategoryFieldUpdateOperationsInput | $Enums.ProviderCategory | null
   addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1530,7 +1534,7 @@ export type $ProviderProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     bio: string | null
     imageUrl: string | null
     headline: string | null
-    category: string | null
+    category: $Enums.ProviderCategory | null
     addressLine: string | null
     city: string | null
     state: string | null
@@ -1976,7 +1980,7 @@ export interface ProviderProfileFieldRefs {
   readonly bio: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly imageUrl: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly headline: Prisma.FieldRef<"ProviderProfile", 'String'>
-  readonly category: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly category: Prisma.FieldRef<"ProviderProfile", 'ProviderCategory'>
   readonly addressLine: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly city: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly state: Prisma.FieldRef<"ProviderProfile", 'String'>

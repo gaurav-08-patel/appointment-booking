@@ -127,6 +127,13 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumProviderCategoryNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderCategory | Prisma.EnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumProviderCategoryNullableFilter<$PrismaModel> | $Enums.ProviderCategory | null
+}
+
 export type IntNullableFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -141,6 +148,16 @@ export type IntNullableFilter<$PrismaModel = never> = {
 export type BoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type EnumProviderCategoryNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderCategory | Prisma.EnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumProviderCategoryNullableWithAggregatesFilter<$PrismaModel> | $Enums.ProviderCategory | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProviderCategoryNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProviderCategoryNullableFilter<$PrismaModel>
 }
 
 export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -337,9 +354,26 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type NestedEnumProviderCategoryNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderCategory | Prisma.EnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumProviderCategoryNullableFilter<$PrismaModel> | $Enums.ProviderCategory | null
+}
+
 export type NestedBoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type NestedEnumProviderCategoryNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderCategory | Prisma.EnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ProviderCategory[] | Prisma.ListEnumProviderCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumProviderCategoryNullableWithAggregatesFilter<$PrismaModel> | $Enums.ProviderCategory | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProviderCategoryNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProviderCategoryNullableFilter<$PrismaModel>
 }
 
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {

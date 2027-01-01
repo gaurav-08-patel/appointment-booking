@@ -987,6 +987,8 @@ export const UserScalarFieldEnum = {
   name: 'name',
   email: 'email',
   role: 'role',
+  imageUrl: 'imageUrl',
+  city: 'city',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1025,6 +1027,7 @@ export const ServiceScalarFieldEnum = {
   description: 'description',
   durationMin: 'durationMin',
   pricePaise: 'pricePaise',
+  imageUrl: 'imageUrl',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1154,6 +1157,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProviderCategory'
+ */
+export type EnumProviderCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'ProviderCategory[]'
+ */
+export type ListEnumProviderCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderCategory[]'>
     
 
 

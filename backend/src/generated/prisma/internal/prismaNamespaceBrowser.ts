@@ -83,6 +83,8 @@ export const UserScalarFieldEnum = {
   name: 'name',
   email: 'email',
   role: 'role',
+  imageUrl: 'imageUrl',
+  city: 'city',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -121,6 +123,7 @@ export const ServiceScalarFieldEnum = {
   description: 'description',
   durationMin: 'durationMin',
   pricePaise: 'pricePaise',
+  imageUrl: 'imageUrl',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

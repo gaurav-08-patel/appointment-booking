@@ -17,6 +17,26 @@ export const Role = {
 export type Role = (typeof Role)[keyof typeof Role]
 
 
+export const ProviderCategory = {
+  HAIR_BEAUTY: 'HAIR_BEAUTY',
+  DENTAL: 'DENTAL',
+  HEALTH: 'HEALTH',
+  WELLNESS: 'WELLNESS',
+  FITNESS: 'FITNESS',
+  PET_CARE: 'PET_CARE',
+  EDUCATION: 'EDUCATION',
+  HOME_SERVICES: 'HOME_SERVICES',
+  AUTOMOTIVE: 'AUTOMOTIVE',
+  LEGAL_FINANCE: 'LEGAL_FINANCE',
+  PHOTOGRAPHY: 'PHOTOGRAPHY',
+  EVENTS: 'EVENTS',
+  KIDS_FAMILY: 'KIDS_FAMILY',
+  OTHER: 'OTHER'
+} as const
+
+export type ProviderCategory = (typeof ProviderCategory)[keyof typeof ProviderCategory]
+
+
 export const BookingStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED',
