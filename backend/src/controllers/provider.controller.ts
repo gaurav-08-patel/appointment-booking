@@ -25,6 +25,18 @@ function optionalTextList(value: unknown): string[] | null {
   return value.map((item) => item.trim()).filter(Boolean);
 }
 
+// Timezone must be a real IANA name, example "Asia/Kolkata".
+// Random string would break slot calculation later, so reject it here.
+// Returns true only when timezone is a real IANA name.
+function isValidTimezone(value: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function setupProvider(req: Request, res: Response) {
   const { userId } = getAuth(req);
   if (!userId) {
@@ -51,6 +63,19 @@ export async function setupProvider(req: Request, res: Response) {
   }
   if (!city) {
     return res.status(400).json({ ok: false, error: "profile.city is required" });
+  }
+
+  // Timezone optional, default Asia/Kolkata, but if sent it must be real.
+  let timezone = "Asia/Kolkata";
+  const sentTimezone = optionalText(profile.timezone);
+  if (sentTimezone) {
+    if (!isValidTimezone(sentTimezone)) {
+      return res.status(400).json({
+        ok: false,
+        error: "profile.timezone must be a real timezone, example Asia/Kolkata",
+      });
+    }
+    timezone = sentTimezone;
   }
 
   const languages = optionalTextList(profile.languages);
@@ -154,7 +179,7 @@ export async function setupProvider(req: Request, res: Response) {
         languages,
         credentials,
         experienceYears,
-        timezone: optionalText(profile.timezone) ?? "Asia/Kolkata",
+        timezone,
         isVerified: false,
         isActive: true,
         services: {
