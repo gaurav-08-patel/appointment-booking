@@ -5,7 +5,7 @@
 // so frontend can decide /profile vs /provider/profile and hide Book for providers.
 
 import type { Request, Response } from "express";
-import { getAuth } from "@clerk/express";
+import { clerkClient, getAuth } from "@clerk/express";
 import { prisma } from "../lib/prisma.js";
 
 export async function getMe(req: Request, res: Response) {
@@ -32,6 +32,8 @@ export async function getMe(req: Request, res: Response) {
 // PATCH /api/me
 // Normal user updates own profile fields collected after signup.
 // Only name, city, imageUrl are editable here. Role/email/clerkId never from body.
+// Name also updates Clerk first, because AuthSync copies Clerk name back
+// into our database on refresh. City/imageUrl live only in our database.
 export async function updateMe(req: Request, res: Response) {
   const { userId } = getAuth(req);
   if (!userId) {
@@ -45,10 +47,32 @@ export async function updateMe(req: Request, res: Response) {
     if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({ ok: false, error: "name must be non-empty" });
     }
-    data.name = name.trim();
+    data.name = name.trim().replace(/\s+/g, " ");
   }
   if (city !== undefined) data.city = city ? String(city).trim() : null;
   if (imageUrl !== undefined) data.imageUrl = imageUrl ? String(imageUrl).trim() : null;
+
+  const existing = await prisma.user.findUnique({
+    where: { clerkId: userId },
+    select: { id: true },
+  });
+  if (!existing) {
+    return res.status(404).json({ ok: false, error: "User not synced yet" });
+  }
+
+  if (data.name) {
+    // Clerk stores firstName + lastName, our database stores one name.
+    const [firstName, ...rest] = data.name.split(" ");
+    try {
+      await clerkClient.users.updateUser(userId, {
+        firstName,
+        lastName: rest.join(" "),
+      });
+    } catch {
+      // Do not update only our database, AuthSync would overwrite it.
+      return res.status(502).json({ ok: false, error: "Could not update name in Clerk" });
+    }
+  }
 
   const user = await prisma.user.update({
     where: { clerkId: userId },
