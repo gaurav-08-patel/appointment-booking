@@ -87,6 +87,7 @@ model Service {
   description String?
   durationMin Int
   pricePaise  Int             @default(0)
+  imageUrl    String?
   isActive    Boolean         @default(true)
   bookings    Booking[]
   createdAt   DateTime        @default(now())
@@ -129,7 +130,7 @@ model Booking {
   service    Service         @relation(fields: [serviceId], references: [id], onDelete: Restrict)
   startAt    DateTime
   endAt      DateTime
-  status     BookingStatus   @default(CONFIRMED)
+  status     BookingStatus   @default(PENDING)
   notes      String?
   review     Review?
   createdAt  DateTime        @default(now())
