@@ -13,6 +13,23 @@ enum Role {
   CUSTOMER
 }
 
+enum ProviderCategory {
+  HAIR_BEAUTY
+  DENTAL
+  HEALTH
+  WELLNESS
+  FITNESS
+  PET_CARE
+  EDUCATION
+  HOME_SERVICES
+  AUTOMOTIVE
+  LEGAL_FINANCE
+  PHOTOGRAPHY
+  EVENTS
+  KIDS_FAMILY
+  OTHER
+}
+
 enum BookingStatus {
   PENDING
   CONFIRMED
@@ -27,6 +44,8 @@ model User {
   name            String
   email           String           @unique
   role            Role             @default(CUSTOMER)
+  imageUrl        String?
+  city            String?
   providerProfile ProviderProfile?
   bookings        Booking[]        @relation("CustomerBookings")
   reviews         Review[]
@@ -41,7 +60,7 @@ model ProviderProfile {
   bio               String?
   imageUrl          String?
   headline          String?
-  category          String?
+  category          ProviderCategory?
   addressLine       String?
   city              String?
   state             String?
