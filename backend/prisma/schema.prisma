@@ -40,6 +40,17 @@ model ProviderProfile {
   user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   bio               String?
   imageUrl          String?
+  headline          String?
+  category          String?
+  addressLine       String?
+  city              String?
+  state             String?
+  pincode           String?
+  languages         String[]           @default([])
+  credentials       String[]           @default([])
+  experienceYears   Int?
+  isVerified        Boolean            @default(false)
+  isActive          Boolean            @default(true)
   timezone          String             @default("Asia/Kolkata")
   services          Service[]
   availabilityRules AvailabilityRule[]
