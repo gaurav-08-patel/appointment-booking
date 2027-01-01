@@ -517,10 +517,6 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type ServiceCreateNestedOneWithoutBookingsInput = {
   create?: Prisma.XOR<Prisma.ServiceCreateWithoutBookingsInput, Prisma.ServiceUncheckedCreateWithoutBookingsInput>
   connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBookingsInput

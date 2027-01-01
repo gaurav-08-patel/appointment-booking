@@ -20,8 +20,18 @@ export type ProviderProfileModel = runtime.Types.Result.DefaultSelection<Prisma.
 
 export type AggregateProviderProfile = {
   _count: ProviderProfileCountAggregateOutputType | null
+  _avg: ProviderProfileAvgAggregateOutputType | null
+  _sum: ProviderProfileSumAggregateOutputType | null
   _min: ProviderProfileMinAggregateOutputType | null
   _max: ProviderProfileMaxAggregateOutputType | null
+}
+
+export type ProviderProfileAvgAggregateOutputType = {
+  experienceYears: number | null
+}
+
+export type ProviderProfileSumAggregateOutputType = {
+  experienceYears: number | null
 }
 
 export type ProviderProfileMinAggregateOutputType = {
@@ -29,6 +39,15 @@ export type ProviderProfileMinAggregateOutputType = {
   userId: string | null
   bio: string | null
   imageUrl: string | null
+  headline: string | null
+  category: string | null
+  addressLine: string | null
+  city: string | null
+  state: string | null
+  pincode: string | null
+  experienceYears: number | null
+  isVerified: boolean | null
+  isActive: boolean | null
   timezone: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +58,15 @@ export type ProviderProfileMaxAggregateOutputType = {
   userId: string | null
   bio: string | null
   imageUrl: string | null
+  headline: string | null
+  category: string | null
+  addressLine: string | null
+  city: string | null
+  state: string | null
+  pincode: string | null
+  experienceYears: number | null
+  isVerified: boolean | null
+  isActive: boolean | null
   timezone: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +77,17 @@ export type ProviderProfileCountAggregateOutputType = {
   userId: number
   bio: number
   imageUrl: number
+  headline: number
+  category: number
+  addressLine: number
+  city: number
+  state: number
+  pincode: number
+  languages: number
+  credentials: number
+  experienceYears: number
+  isVerified: number
+  isActive: number
   timezone: number
   createdAt: number
   updatedAt: number
@@ -56,11 +95,28 @@ export type ProviderProfileCountAggregateOutputType = {
 }
 
 
+export type ProviderProfileAvgAggregateInputType = {
+  experienceYears?: true
+}
+
+export type ProviderProfileSumAggregateInputType = {
+  experienceYears?: true
+}
+
 export type ProviderProfileMinAggregateInputType = {
   id?: true
   userId?: true
   bio?: true
   imageUrl?: true
+  headline?: true
+  category?: true
+  addressLine?: true
+  city?: true
+  state?: true
+  pincode?: true
+  experienceYears?: true
+  isVerified?: true
+  isActive?: true
   timezone?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +127,15 @@ export type ProviderProfileMaxAggregateInputType = {
   userId?: true
   bio?: true
   imageUrl?: true
+  headline?: true
+  category?: true
+  addressLine?: true
+  city?: true
+  state?: true
+  pincode?: true
+  experienceYears?: true
+  isVerified?: true
+  isActive?: true
   timezone?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +146,17 @@ export type ProviderProfileCountAggregateInputType = {
   userId?: true
   bio?: true
   imageUrl?: true
+  headline?: true
+  category?: true
+  addressLine?: true
+  city?: true
+  state?: true
+  pincode?: true
+  languages?: true
+  credentials?: true
+  experienceYears?: true
+  isVerified?: true
+  isActive?: true
   timezone?: true
   createdAt?: true
   updatedAt?: true
@@ -125,6 +201,18 @@ export type ProviderProfileAggregateArgs<ExtArgs extends runtime.Types.Extension
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ProviderProfileAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ProviderProfileSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ProviderProfileMinAggregateInputType
@@ -155,6 +243,8 @@ export type ProviderProfileGroupByArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   _count?: ProviderProfileCountAggregateInputType | true
+  _avg?: ProviderProfileAvgAggregateInputType
+  _sum?: ProviderProfileSumAggregateInputType
   _min?: ProviderProfileMinAggregateInputType
   _max?: ProviderProfileMaxAggregateInputType
 }
@@ -164,10 +254,23 @@ export type ProviderProfileGroupByOutputType = {
   userId: string
   bio: string | null
   imageUrl: string | null
+  headline: string | null
+  category: string | null
+  addressLine: string | null
+  city: string | null
+  state: string | null
+  pincode: string | null
+  languages: string[]
+  credentials: string[]
+  experienceYears: number | null
+  isVerified: boolean
+  isActive: boolean
   timezone: string
   createdAt: Date
   updatedAt: Date
   _count: ProviderProfileCountAggregateOutputType | null
+  _avg: ProviderProfileAvgAggregateOutputType | null
+  _sum: ProviderProfileSumAggregateOutputType | null
   _min: ProviderProfileMinAggregateOutputType | null
   _max: ProviderProfileMaxAggregateOutputType | null
 }
@@ -195,6 +298,17 @@ export type ProviderProfileWhereInput = {
   userId?: Prisma.StringFilter<"ProviderProfile"> | string
   bio?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  headline?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  category?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  addressLine?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  city?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  state?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  pincode?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  languages?: Prisma.StringNullableListFilter<"ProviderProfile">
+  credentials?: Prisma.StringNullableListFilter<"ProviderProfile">
+  experienceYears?: Prisma.IntNullableFilter<"ProviderProfile"> | number | null
+  isVerified?: Prisma.BoolFilter<"ProviderProfile"> | boolean
+  isActive?: Prisma.BoolFilter<"ProviderProfile"> | boolean
   timezone?: Prisma.StringFilter<"ProviderProfile"> | string
   createdAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
@@ -210,6 +324,17 @@ export type ProviderProfileOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  addressLine?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  state?: Prisma.SortOrderInput | Prisma.SortOrder
+  pincode?: Prisma.SortOrderInput | Prisma.SortOrder
+  languages?: Prisma.SortOrder
+  credentials?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -228,6 +353,17 @@ export type ProviderProfileWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProviderProfileWhereInput | Prisma.ProviderProfileWhereInput[]
   bio?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  headline?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  category?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  addressLine?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  city?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  state?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  pincode?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
+  languages?: Prisma.StringNullableListFilter<"ProviderProfile">
+  credentials?: Prisma.StringNullableListFilter<"ProviderProfile">
+  experienceYears?: Prisma.IntNullableFilter<"ProviderProfile"> | number | null
+  isVerified?: Prisma.BoolFilter<"ProviderProfile"> | boolean
+  isActive?: Prisma.BoolFilter<"ProviderProfile"> | boolean
   timezone?: Prisma.StringFilter<"ProviderProfile"> | string
   createdAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
@@ -243,12 +379,25 @@ export type ProviderProfileOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  addressLine?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  state?: Prisma.SortOrderInput | Prisma.SortOrder
+  pincode?: Prisma.SortOrderInput | Prisma.SortOrder
+  languages?: Prisma.SortOrder
+  credentials?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProviderProfileCountOrderByAggregateInput
+  _avg?: Prisma.ProviderProfileAvgOrderByAggregateInput
   _max?: Prisma.ProviderProfileMaxOrderByAggregateInput
   _min?: Prisma.ProviderProfileMinOrderByAggregateInput
+  _sum?: Prisma.ProviderProfileSumOrderByAggregateInput
 }
 
 export type ProviderProfileScalarWhereWithAggregatesInput = {
@@ -259,6 +408,17 @@ export type ProviderProfileScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"ProviderProfile"> | string
   bio?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  headline?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  category?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  addressLine?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  state?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  pincode?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
+  languages?: Prisma.StringNullableListFilter<"ProviderProfile">
+  credentials?: Prisma.StringNullableListFilter<"ProviderProfile">
+  experienceYears?: Prisma.IntNullableWithAggregatesFilter<"ProviderProfile"> | number | null
+  isVerified?: Prisma.BoolWithAggregatesFilter<"ProviderProfile"> | boolean
+  isActive?: Prisma.BoolWithAggregatesFilter<"ProviderProfile"> | boolean
   timezone?: Prisma.StringWithAggregatesFilter<"ProviderProfile"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProviderProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProviderProfile"> | Date | string
@@ -268,6 +428,17 @@ export type ProviderProfileCreateInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -283,6 +454,17 @@ export type ProviderProfileUncheckedCreateInput = {
   userId: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -296,6 +478,17 @@ export type ProviderProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -311,6 +504,17 @@ export type ProviderProfileUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -325,6 +529,17 @@ export type ProviderProfileCreateManyInput = {
   userId: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -334,6 +549,17 @@ export type ProviderProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -344,6 +570,17 @@ export type ProviderProfileUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -354,14 +591,37 @@ export type ProviderProfileNullableScalarRelationFilter = {
   isNot?: Prisma.ProviderProfileWhereInput | null
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ProviderProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  addressLine?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  pincode?: Prisma.SortOrder
+  languages?: Prisma.SortOrder
+  credentials?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProviderProfileAvgOrderByAggregateInput = {
+  experienceYears?: Prisma.SortOrder
 }
 
 export type ProviderProfileMaxOrderByAggregateInput = {
@@ -369,6 +629,15 @@ export type ProviderProfileMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  addressLine?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  pincode?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -379,9 +648,22 @@ export type ProviderProfileMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  addressLine?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  pincode?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProviderProfileSumOrderByAggregateInput = {
+  experienceYears?: Prisma.SortOrder
 }
 
 export type ProviderProfileScalarRelationFilter = {
@@ -419,6 +701,36 @@ export type ProviderProfileUncheckedUpdateOneWithoutUserNestedInput = {
   delete?: Prisma.ProviderProfileWhereInput | boolean
   connect?: Prisma.ProviderProfileWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProviderProfileUpdateToOneWithWhereWithoutUserInput, Prisma.ProviderProfileUpdateWithoutUserInput>, Prisma.ProviderProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type ProviderProfileCreatelanguagesInput = {
+  set: string[]
+}
+
+export type ProviderProfileCreatecredentialsInput = {
+  set: string[]
+}
+
+export type ProviderProfileUpdatelanguagesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ProviderProfileUpdatecredentialsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type ProviderProfileCreateNestedOneWithoutServicesInput = {
@@ -481,6 +793,17 @@ export type ProviderProfileCreateWithoutUserInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -494,6 +817,17 @@ export type ProviderProfileUncheckedCreateWithoutUserInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -523,6 +857,17 @@ export type ProviderProfileUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -536,6 +881,17 @@ export type ProviderProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -549,6 +905,17 @@ export type ProviderProfileCreateWithoutServicesInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -563,6 +930,17 @@ export type ProviderProfileUncheckedCreateWithoutServicesInput = {
   userId: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -591,6 +969,17 @@ export type ProviderProfileUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -605,6 +994,17 @@ export type ProviderProfileUncheckedUpdateWithoutServicesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,6 +1017,17 @@ export type ProviderProfileCreateWithoutAvailabilityRulesInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -631,6 +1042,17 @@ export type ProviderProfileUncheckedCreateWithoutAvailabilityRulesInput = {
   userId: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -659,6 +1081,17 @@ export type ProviderProfileUpdateWithoutAvailabilityRulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -673,6 +1106,17 @@ export type ProviderProfileUncheckedUpdateWithoutAvailabilityRulesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -685,6 +1129,17 @@ export type ProviderProfileCreateWithoutBlockedDatesInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -699,6 +1154,17 @@ export type ProviderProfileUncheckedCreateWithoutBlockedDatesInput = {
   userId: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -727,6 +1193,17 @@ export type ProviderProfileUpdateWithoutBlockedDatesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -741,6 +1218,17 @@ export type ProviderProfileUncheckedUpdateWithoutBlockedDatesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -753,6 +1241,17 @@ export type ProviderProfileCreateWithoutBookingsInput = {
   id?: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -767,6 +1266,17 @@ export type ProviderProfileUncheckedCreateWithoutBookingsInput = {
   userId: string
   bio?: string | null
   imageUrl?: string | null
+  headline?: string | null
+  category?: string | null
+  addressLine?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  languages?: Prisma.ProviderProfileCreatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileCreatecredentialsInput | string[]
+  experienceYears?: number | null
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -795,6 +1305,17 @@ export type ProviderProfileUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -809,6 +1330,17 @@ export type ProviderProfileUncheckedUpdateWithoutBookingsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.ProviderProfileUpdatelanguagesInput | string[]
+  credentials?: Prisma.ProviderProfileUpdatecredentialsInput | string[]
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -880,6 +1412,17 @@ export type ProviderProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   userId?: boolean
   bio?: boolean
   imageUrl?: boolean
+  headline?: boolean
+  category?: boolean
+  addressLine?: boolean
+  city?: boolean
+  state?: boolean
+  pincode?: boolean
+  languages?: boolean
+  credentials?: boolean
+  experienceYears?: boolean
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -896,6 +1439,17 @@ export type ProviderProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   userId?: boolean
   bio?: boolean
   imageUrl?: boolean
+  headline?: boolean
+  category?: boolean
+  addressLine?: boolean
+  city?: boolean
+  state?: boolean
+  pincode?: boolean
+  languages?: boolean
+  credentials?: boolean
+  experienceYears?: boolean
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -907,6 +1461,17 @@ export type ProviderProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   userId?: boolean
   bio?: boolean
   imageUrl?: boolean
+  headline?: boolean
+  category?: boolean
+  addressLine?: boolean
+  city?: boolean
+  state?: boolean
+  pincode?: boolean
+  languages?: boolean
+  credentials?: boolean
+  experienceYears?: boolean
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -918,12 +1483,23 @@ export type ProviderProfileSelectScalar = {
   userId?: boolean
   bio?: boolean
   imageUrl?: boolean
+  headline?: boolean
+  category?: boolean
+  addressLine?: boolean
+  city?: boolean
+  state?: boolean
+  pincode?: boolean
+  languages?: boolean
+  credentials?: boolean
+  experienceYears?: boolean
+  isVerified?: boolean
+  isActive?: boolean
   timezone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProviderProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bio" | "imageUrl" | "timezone" | "createdAt" | "updatedAt", ExtArgs["result"]["providerProfile"]>
+export type ProviderProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bio" | "imageUrl" | "headline" | "category" | "addressLine" | "city" | "state" | "pincode" | "languages" | "credentials" | "experienceYears" | "isVerified" | "isActive" | "timezone" | "createdAt" | "updatedAt", ExtArgs["result"]["providerProfile"]>
 export type ProviderProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   services?: boolean | Prisma.ProviderProfile$servicesArgs<ExtArgs>
@@ -953,6 +1529,17 @@ export type $ProviderProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     userId: string
     bio: string | null
     imageUrl: string | null
+    headline: string | null
+    category: string | null
+    addressLine: string | null
+    city: string | null
+    state: string | null
+    pincode: string | null
+    languages: string[]
+    credentials: string[]
+    experienceYears: number | null
+    isVerified: boolean
+    isActive: boolean
     timezone: string
     createdAt: Date
     updatedAt: Date
@@ -1388,6 +1975,17 @@ export interface ProviderProfileFieldRefs {
   readonly userId: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly bio: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly imageUrl: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly headline: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly category: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly addressLine: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly city: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly state: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly pincode: Prisma.FieldRef<"ProviderProfile", 'String'>
+  readonly languages: Prisma.FieldRef<"ProviderProfile", 'String[]'>
+  readonly credentials: Prisma.FieldRef<"ProviderProfile", 'String[]'>
+  readonly experienceYears: Prisma.FieldRef<"ProviderProfile", 'Int'>
+  readonly isVerified: Prisma.FieldRef<"ProviderProfile", 'Boolean'>
+  readonly isActive: Prisma.FieldRef<"ProviderProfile", 'Boolean'>
   readonly timezone: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly createdAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>
