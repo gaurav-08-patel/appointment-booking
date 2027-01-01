@@ -218,3 +218,125 @@ export async function setupProvider(req: Request, res: Response) {
   const { passwordHash, ...safeUser } = user;
   res.status(201).json({ ok: true, user: safeUser });
 }
+
+// Find signed-in user's own provider profile.
+// Returns profile, or sends 401/404/403 and returns null.
+async function findOwnProvider(req: Request, res: Response) {
+  const { userId } = getAuth(req);
+  if (!userId) {
+    res.status(401).json({ ok: false, error: "Not signed in" });
+    return null;
+  }
+  const user = await prisma.user.findUnique({
+    where: { clerkId: userId },
+    include: { providerProfile: true },
+  });
+  if (!user) {
+    res.status(404).json({ ok: false, error: "User not synced yet" });
+    return null;
+  }
+  if (!user.providerProfile) {
+    res.status(403).json({ ok: false, error: "Not a provider" });
+    return null;
+  }
+  return user.providerProfile;
+}
+
+// GET /api/provider/profile
+// One call for dashboard/profile page: profile + services + availability.
+// GET /api/me only returns profile row, this returns everything nested.
+export async function getProviderProfile(req: Request, res: Response) {
+  const profile = await findOwnProvider(req, res);
+  if (!profile) return;
+
+  const fullProfile = await prisma.providerProfile.findUnique({
+    where: { id: profile.id },
+    include: {
+      services: { orderBy: { createdAt: "asc" } },
+      availabilityRules: { orderBy: { weekday: "asc" } },
+    },
+  });
+  res.json({ ok: true, profile: fullProfile });
+}
+
+// PATCH /api/provider/profile
+// Partial update: only sent fields change.
+// Category locked after setup, isVerified admin-only later, both ignored.
+// isActive allowed: provider can hide own listing, vacation mode.
+export async function updateProviderProfile(req: Request, res: Response) {
+  const profile = await findOwnProvider(req, res);
+  if (!profile) return;
+
+  const body = req.body ?? {};
+  const data: Record<string, unknown> = {};
+
+  // Required fields cannot be blanked.
+  for (const field of ["headline", "city"] as const) {
+    if (field in body) {
+      const value = optionalText(body[field]);
+      if (!value) {
+        return res.status(400).json({ ok: false, error: `${field} cannot be blank` });
+      }
+      data[field] = value;
+    }
+  }
+
+  // Optional text fields can be cleared with null or blank.
+  for (const field of ["bio", "imageUrl", "addressLine", "state", "pincode"] as const) {
+    if (field in body) data[field] = optionalText(body[field]);
+  }
+
+  for (const field of ["languages", "credentials"] as const) {
+    if (field in body) {
+      const value = optionalTextList(body[field]);
+      if (!value) {
+        return res.status(400).json({
+          ok: false,
+          error: `${field} must be a list of strings`,
+        });
+      }
+      data[field] = value;
+    }
+  }
+
+  if ("experienceYears" in body) {
+    if (body.experienceYears === null) {
+      data.experienceYears = null;
+    } else if (Number.isInteger(body.experienceYears) && body.experienceYears >= 0) {
+      data.experienceYears = body.experienceYears;
+    } else {
+      return res.status(400).json({
+        ok: false,
+        error: "experienceYears must be a whole number, 0 or more",
+      });
+    }
+  }
+
+  if ("timezone" in body) {
+    const sentTimezone = optionalText(body.timezone);
+    if (!sentTimezone || !isValidTimezone(sentTimezone)) {
+      return res.status(400).json({
+        ok: false,
+        error: "timezone must be a real timezone, example Asia/Kolkata",
+      });
+    }
+    data.timezone = sentTimezone;
+  }
+
+  if ("isActive" in body) {
+    if (typeof body.isActive !== "boolean") {
+      return res.status(400).json({ ok: false, error: "isActive must be true or false" });
+    }
+    data.isActive = body.isActive;
+  }
+
+  const updated = await prisma.providerProfile.update({
+    where: { id: profile.id },
+    data,
+    include: {
+      services: { orderBy: { createdAt: "asc" } },
+      availabilityRules: { orderBy: { weekday: "asc" } },
+    },
+  });
+  res.json({ ok: true, profile: updated });
+}
